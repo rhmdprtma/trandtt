@@ -1,505 +1,1556 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>SmoothCam</title>
-<link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SmoothCam">
-<meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="icon-192.png">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+>
+
+<meta name="theme-color" content="#080910">
+
+<title>
+  Trend TikTok — Gesture Effects
+</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100vh;overflow:hidden;-webkit-user-select:none;user-select:none}
-#wrap{position:fixed;inset:0;background:#000}
-video#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;transform:scaleX(-1)}
-canvas#canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.top{position:fixed;top:0;left:0;right:0;padding:50px 18px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);pointer-events:none}
-.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
-.logo span{color:#a855f7}
-#status{font-size:12px;background:rgba(0,0,0,.65);padding:7px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px)}
-.gesture-box{position:fixed;top:98px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);backdrop-filter:blur(12px);padding:11px 16px;border-radius:18px;font-size:13px;text-align:center;z-index:20;border:1px solid rgba(168,85,247,.55);width:92%;max-width:360px;pointer-events:none}
-.gesture-box b{color:#a855f7}
-#gestureLabel{font-weight:700;font-size:14px;line-height:1.4}
-#gestureSub{font-size:11px;color:#aaa;margin-top:4px;line-height:1.4}
-.btn-start{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:30;width:88%;max-width:380px}
-.btn-start h2{font-size:26px}
-.btn-start p{color:#aaa;font-size:14px;line-height:1.6;margin-top:10px}
-.btn-start button{background:#a855f7;color:#fff;border:none;padding:16px 30px;border-radius:30px;font-size:16px;font-weight:700;margin-top:18px;box-shadow:0 10px 30px rgba(168,85,247,.4);cursor:pointer;width:100%}
-.btn-start small{display:block;margin-top:12px;color:#777;font-size:11px;line-height:1.5}
-.bottom{position:fixed;bottom:0;left:0;right:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.88),transparent);z-index:20;display:none}
-.smooth-wrap{padding:6px 4px 10px}
-.smooth-top{display:flex;justify-content:space-between;font-size:12px;color:#ddd}
-.smooth-top b{color:#fff}
-.smooth-wrap input{width:100%;accent-color:#a855f7;margin-top:6px}
-.filter-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.filter-row::-webkit-scrollbar{display:none}
-.filter-row button{flex-shrink:0;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer}
-.filter-row button.active{background:#a855f7;border-color:#a855f7}
-.controls{display:flex;justify-content:space-around;align-items:center;padding-top:2px}
-.circle{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;backdrop-filter:blur(8px)}
-.shutter{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.4);cursor:pointer;flex-shrink:0}
-.shutter:active{transform:scale(.92)}
-#log{text-align:center;font-size:12px;color:#c084fc;margin-top:10px;min-height:16px}
-.gallery{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
-.gallery::-webkit-scrollbar{display:none}
-.gallery img,.gallery video{width:68px;height:68px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.25);flex-shrink:0}
-.gesture-list{position:fixed;bottom:calc(190px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:15;pointer-events:none}
-.gesture-list span{background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18);padding:6px 9px;border-radius:999px;font-size:11px;backdrop-filter:blur(8px);white-space:nowrap}
-#loading{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:20px}
-#loading b{font-size:16px}
-#loading span{color:#aaa;font-size:12px;line-height:1.5}
-.spinner{width:38px;height:38px;border:3px solid #333;border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ============================================================
+     ROOT
+     ============================================================ */
+
+  :root {
+    color-scheme: dark;
+    --bg: #080910;
+    --panel: #11131e;
+    --line: rgba(255, 255, 255, 0.14);
+    --text: #f5f6ff;
+    --muted: #9ca3b8;
+    --accent: #9d6bff;
+    --cyan: #48e5d4;
+  }
+
+  /* ============================================================
+     RESET
+     ============================================================ */
+
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: radial-gradient(
+      ellipse at top,
+      #1b1531 0,
+      #080910 55%
+    );
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+
+  /* ============================================================
+     WRAP UTAMA
+     ============================================================ */
+
+  .wrap {
+    width: min(1120px, 100%);
+    margin: auto;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ============================================================
+     HEADER ATAS
+     ============================================================ */
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(
+      135deg,
+      #9d6bff,
+      #48e5d4
+    );
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    box-shadow: 0 8px 30px #9d6bff35;
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: clamp(18px, 4.5vw, 24px);
+    margin: 0;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .badge {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 11px;
+    color: #c5c8d8;
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     LAYOUT 2 KOLOM
+     ============================================================ */
+
+  .layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, 0.75fr);
+    gap: 14px;
+  }
+
+  /* ============================================================
+     CARD
+     ============================================================ */
+
+  .card {
+    background: linear-gradient(
+      160deg,
+      #141624,
+      #0e1019
+    );
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* ============================================================
+     STAGE HEAD
+     ============================================================ */
+
+  .stagehead {
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .stagehead strong {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #777;
+    flex-shrink: 0;
+  }
+
+  .dot.live {
+    background: #4de3a1;
+    box-shadow: 0 0 12px #4de3a1;
+    animation: pulse 1.4s infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.35);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* ============================================================
+     SCREEN / KAMERA
+     ============================================================ */
+
+  .screen {
+    position: relative;
+    background: #05060a;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .screen canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    position: absolute;
+    text-align: center;
+    color: #a7aabd;
+    padding: 20px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .placeholder .cam {
+    font-size: 52px;
+    margin-bottom: 12px;
+    filter: drop-shadow(
+      0 0 20px rgba(157, 107, 255, 0.5)
+    );
+  }
+
+  .placeholder b {
+    display: block;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .placeholder span {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .screen.running .placeholder {
+    display: none;
+  }
+
+  /* ============================================================
+     LABEL EFEK DI ATAS KAMERA
+     ============================================================ */
+
+  .effect-label {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    z-index: 5;
+    pointer-events: none;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .effect-label:empty {
+    display: none;
+  }
+
+  .effect-label.active {
+    border-color: #9d6bff;
+    box-shadow: 0 0 24px rgba(157, 107, 255, 0.45);
+  }
+
+  /* ============================================================
+     CONTROLS BAWAH
+     ============================================================ */
+
+  .controls {
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .btn {
+    border: 1px solid #34374b;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn.primary {
+    border: 0;
+    background: linear-gradient(
+      100deg,
+      #8f5dff,
+      #5c7cff
+    );
+    box-shadow: 0 8px 24px #7958ff35;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ============================================================
+     SIDE KANAN
+     ============================================================ */
+
+  .side {
+    padding: 18px;
+    overflow-y: auto;
+  }
+
+  .side h2 {
+    font-size: 16px;
+    margin: 0 0 7px;
+  }
+
+  .sub {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 14px;
+  }
+
+  .gesture {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 10px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: 0.2s;
+    cursor: pointer;
+  }
+
+  .gesture.active {
+    background: rgba(157, 107, 255, 0.14);
+    border-color: rgba(157, 107, 255, 0.45);
+    box-shadow: 0 0 20px rgba(157, 107, 255, 0.2);
+  }
+
+  .emoji {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+
+  .gesture b {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .gesture small {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .gesture .check {
+    margin-left: auto;
+    font-size: 16px;
+    opacity: 0;
+    transition: 0.2s;
+  }
+
+  .gesture.active .check {
+    opacity: 1;
+  }
+
+  .note {
+    margin-top: 14px;
+    border: 1px solid #343047;
+    background: rgba(161, 122, 255, 0.06);
+    border-radius: 14px;
+    padding: 12px;
+    color: #bfc2d6;
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .note strong {
+    color: #e5dcff;
+  }
+
+  .footer {
+    text-align: center;
+    color: #6f7488;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .debug {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #777;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  /* ============================================================
+     RESPONSIVE HP
+     ============================================================ */
+
+  @media (max-width: 800px) {
+
+    .layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .side {
+      padding: 14px 16px;
+      max-height: 32dvh;
+    }
+
+    .wrap {
+      padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+
+    .top {
+      padding: 2px 2px 0;
+    }
+
+    .badge {
+      font-size: 10px;
+      padding: 6px 9px;
+    }
+
+    .screen {
+      border-radius: 0;
+    }
+
+    .card {
+      border-radius: 18px;
+    }
+
+    .gesture {
+      padding: 9px 8px;
+    }
+
+    .sub {
+      margin-bottom: 8px;
+    }
+
+    .note {
+      display: none;
+    }
+
+    .footer {
+      display: none;
+    }
+
+  }
+
 </style>
 </head>
+
 <body>
-<div id="wrap">
-<video id="cam" autoplay playsinline muted></video>
-<canvas id="canvas" width="960" height="1280"></canvas>
-</div>
 
-<div class="top">
-<div class="logo">Smooth<span>Cam</span></div>
-<div id="status">● STANDBY</div>
-</div>
+<main class="wrap">
 
-<div class="gesture-box" id="gestureBox" style="display:none">
-<div id="gestureLabel">✋ Tunjukkan gestur tangan</div>
-<div id="gestureSub">👇 Hujan &nbsp; 🫰🫶 Love &nbsp; 🤘 Disco &nbsp; ✋ Foto &nbsp; ✌️ Rekam</div>
-</div>
+  <!-- HEADER -->
+  <header class="top">
 
-<div class="btn-start" id="startScreen">
-<h2>📸 SmoothCam</h2>
-<p>Versi iPhone - Gesture Effects<br>Port dari com.ellioxf.smoothcam v5.0<br>Buka lewat Safari - GitHub Pages</p>
-<button onclick="startCam()">IZINKAN KAMERA + GESTUR</button>
-<small>Video diproses di browser saja.<br>Tidak di-upload ke server.</small>
-</div>
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div>
+        <h1>Trend TikTok</h1>
+        <p>Gesture Effects · Web Edition</p>
+      </div>
+    </div>
 
-<div class="bottom" id="controls">
-<div class="smooth-wrap">
-<div class="smooth-top"><span>✨ Smooth / Halus</span><b id="smoothVal">60%</b></div>
-<input type="range" id="smoothRange" min="0" max="100" value="60">
-</div>
-<div class="filter-row" id="filterRow">
-<button data-filter="normal" class="active" onclick="setFilter('normal',this)">Normal</button>
-<button data-filter="cerah" onclick="setFilter('cerah',this)">☀️ Cerah</button>
-<button data-filter="hangat" onclick="setFilter('hangat',this)">🔥 Hangat</button>
-<button data-filter="dingin" onclick="setFilter('dingin',this)">❄️ Dingin</button>
-<button data-filter="bw" onclick="setFilter('bw',this)">⬛ B/W</button>
-</div>
-<div class="controls">
-<div class="circle" onclick="switchCam()">🔄</div>
-<div class="shutter" onclick="takePhoto()"></div>
-<div class="circle" id="recBtn" onclick="toggleRecord()">●</div>
-</div>
-<div id="log">Kamera Siap - Gestur Aktif</div>
-<div class="gallery" id="gallery"></div>
-</div>
+    <div class="badge">
+      CAMERA AI · BROWSER
+    </div>
 
-<div class="gesture-list" id="gestureList" style="display:none">
-<span>👇 Hujan</span>
-<span>🫰 Love</span>
-<span>🤘 Disco</span>
-</div>
+  </header>
 
-<div id="loading">
-<div class="spinner"></div>
-<b id="loadingText">Menyiapkan Kamera...</b>
-<span id="loadingSub">Izinkan kamera di Safari ya bung</span>
-</div>
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- KIRI : KAMERA -->
+    <section class="card">
+
+      <div class="stagehead">
+        <strong>Live Camera Studio</strong>
+        <div class="status">
+          <span id="dot" class="dot"></span>
+          <span id="status">Kamera belum aktif</span>
+        </div>
+      </div>
+
+      <div class="screen" id="screen">
+
+        <canvas id="canvas" width="960" height="720"></canvas>
+
+        <div class="placeholder">
+          <div class="cam">📷</div>
+          <b>Kamera siap digunakan</b>
+          <span>
+            Tekan “Aktifkan Kamera” dan izinkan akses kamera.<br>
+            Gunakan gestur tangan untuk memulai efek.
+          </span>
+        </div>
+
+        <div class="effect-label" id="effectLabel"></div>
+
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="start">
+          Aktifkan Kamera
+        </button>
+
+        <button class="btn" id="stop" disabled>
+          Matikan
+        </button>
+
+        <button class="btn" id="reset">
+          Reset Efek
+        </button>
+
+        <span class="hint">
+          Tahan gestur 0.5 detik · Cahaya terang · Tangan 30cm dari HP
+        </span>
+      </div>
+
+    </section>
+
+    <!-- KANAN : GESTUR -->
+    <aside class="card side">
+
+      <h2>Gestur yang tersedia</h2>
+
+      <p class="sub">
+        Tunjukkan gestur dengan jelas di depan kamera.
+        Efek aktif otomatis setelah terdeteksi stabil.
+      </p>
+
+      <div class="gesture" id="g-rain">
+        <div class="emoji">👇</div>
+        <div>
+          <b>Jempol ke bawah</b>
+          <small>Efek hujan / Rain</small>
+        </div>
+        <div class="check">✅</div>
+      </div>
+
+      <div class="gesture" id="g-love">
+        <div class="emoji">🫰</div>
+        <div>
+          <b>Finger heart</b>
+          <small>Efek love / hati melayang</small>
+        </div>
+        <div class="check">✅</div>
+      </div>
+
+      <div class="gesture" id="g-love2">
+        <div class="emoji">🫶</div>
+        <div>
+          <b>Dua tangan membentuk hati</b>
+          <small>Efek love / hati melayang</small>
+        </div>
+        <div class="check">✅</div>
+      </div>
+
+      <div class="gesture" id="g-disco">
+        <div class="emoji">🤘</div>
+        <div>
+          <b>Gestur rock</b>
+          <small>Efek disco / warna dinamis</small>
+        </div>
+        <div class="check">✅</div>
+      </div>
+
+      <div class="note">
+        <strong>Privasi:</strong>
+        Video kamera diproses langsung di browser menggunakan
+        MediaPipe. Tidak ada fitur upload atau penyimpanan
+        rekaman di halaman ini.
+      </div>
+
+      <div class="debug" id="debug">
+        Debug: belum jalan
+      </div>
+
+    </aside>
+
+  </div>
+
+  <div class="footer">
+    Trend TikTok · Browser edition
+  </div>
+
+</main>
 
 <script type="module">
-import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 
-const video = document.getElementById('cam');
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-const statusEl = document.getElementById('status');
-const gestureLabel = document.getElementById('gestureLabel');
-const gestureSub = document.getElementById('gestureSub');
-const logEl = document.getElementById('log');
-const loading = document.getElementById('loading');
-const loadingText = document.getElementById('loadingText');
-const loadingSub = document.getElementById('loadingSub');
+  import {
+    FilesetResolver,
+    HandLandmarker
+  } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 
-let stream = null;
-let landmarker = null;
-let raf = 0;
-let lastTime = -1;
-let history = [];
-let stable = null;
-let stableCount = 0;
-let rain = [];
-let hearts = [];
-let running = false;
-let facing = "environment";
-let recorder = null;
-let chunks = [];
-let isRecording = false;
-let currentFilter = "normal";
-let lastPhotoGestureTime = 0;
-let lastRecordGestureTime = 0;
-let lastSwitchGestureTime = 0;
-let photoCooldown = 2500;
+  // ============================================================
+  // VIDEO ELEMENT
+  // ============================================================
 
-const connections = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+  const video = document.createElement('video');
+  video.playsInline = true;
+  video.muted = true;
+  video.setAttribute('playsinline', '');
 
-const labels = {
-  rain:'👇 Jempol Bawah - HUJAN',
-  love:'🫶 Love - LOVE MELAYANG',
-  disco:'🤘 Rock - DISKO',
-  palm:'✋ Telapak - SIAP FOTO... TAHAN 2 DETIK',
-  peace:'✌️ Peace - SIAP REKAM... TAHAN 2 DETIK',
-  fist:'✊ Kepal - GANTI KAMERA... TAHAN 2 DETIK'
-};
+  // ============================================================
+  // CANVAS
+  // ============================================================
 
-function point(lm,i){ return [lm[i].x * canvas.width, lm[i].y * canvas.height]; }
-function distance(a,b){ return Math.hypot(a[0]-b[0],a[1]-b[1]); }
-function finger(lm,tip,pip){ return distance(point(lm,tip),point(lm,0)) > distance(point(lm,pip),point(lm,0)) * 1.05; }
-function state(lm){
-  const p17 = point(lm,17);
-  return {
-    thumb: distance(point(lm,4),p17) > distance(point(lm,3),p17) * 1.05,
-    index: finger(lm,8,6),
-    middle: finger(lm,12,10),
-    ring: finger(lm,16,14),
-    pinky: finger(lm,20,18)
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  // ============================================================
+  // BUTTON & STATUS
+  // ============================================================
+
+  const startBtn = document.getElementById('start');
+  const stopBtn = document.getElementById('stop');
+  const resetBtn = document.getElementById('reset');
+
+  const statusEl = document.getElementById('status');
+  const dot = document.getElementById('dot');
+  const screen = document.getElementById('screen');
+  const effectLabel = document.getElementById('effectLabel');
+  const debugEl = document.getElementById('debug');
+
+  // ============================================================
+  // STATE GLOBAL
+  // ============================================================
+
+  let stream = null;
+  let landmarker = null;
+  let raf = 0;
+  let lastTime = -1;
+  let history = [];
+  let stable = null;
+  let rain = [];
+  let hearts = [];
+  let running = false;
+  let lastDebugUpdate = 0;
+
+  // ============================================================
+  // KONEKSI TANGAN
+  // ============================================================
+
+  const connections = [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [0, 5],
+    [5, 6],
+    [6, 7],
+    [7, 8],
+    [5, 9],
+    [9, 10],
+    [10, 11],
+    [11, 12],
+    [9, 13],
+    [13, 14],
+    [14, 15],
+    [15, 16],
+    [13, 17],
+    [17, 18],
+    [18, 19],
+    [19, 20],
+    [0, 17]
+  ];
+
+  // ============================================================
+  // LABEL EFEK
+  // ============================================================
+
+  const labels = {
+    rain: '👇 Jempol ke bawah → HUJAN',
+    love: '🫶 Love → LOVE',
+    disco: '🤘 Rock → DISKO'
   };
-}
-function handSize(lm){ return distance(point(lm,0),point(lm,9)); }
-function thumbsDown(lm){
-  const s = state(lm);
-  const folded = !(s.index || s.middle || s.ring || s.pinky);
-  return s.thumb && folded && point(lm,4)[1] > Math.max(...[0,5,9,13,17].map(i=>point(lm,i)[1]));
-}
-function rock(lm){
-  const s = state(lm);
-  return s.index && s.pinky && !s.middle && !s.ring;
-}
-function fingerHeart(lm){
-  const s = state(lm);
-  return distance(point(lm,4),point(lm,8)) < handSize(lm) * .35 && !(s.middle || s.ring || s.pinky);
-}
-function twoHeart(h){
-  if(h.length < 2) return false;
-  const a = h[0];
-  const b = h[1];
-  const hs = (handSize(a) + handSize(b)) / 2;
-  return distance(point(a,4),point(b,4)) < hs * .9 && distance(point(a,8),point(b,8)) < hs * .9 && point(a,8)[1] < point(a,4)[1] && point(b,8)[1] < point(b,4)[1];
-}
-function isPalm(lm){
-  const s = state(lm);
-  return s.index && s.middle && s.ring && s.pinky && s.thumb;
-}
-function isPeace(lm){
-  const s = state(lm);
-  return s.index && s.middle && !s.ring && !s.pinky;
-}
-function isFist(lm){
-  const s = state(lm);
-  return !s.index && !s.middle && !s.ring && !s.pinky && !s.thumb;
-}
-function detect(h){
-  if(!h.length) return null;
-  if(h.some(rock)) return 'disco';
-  if(h.some(thumbsDown)) return 'rain';
-  if(twoHeart(h) || h.some(fingerHeart)) return 'love';
-  if(h.some(isPalm)) return 'palm';
-  if(h.some(isPeace)) return 'peace';
-  if(h.some(isFist)) return 'fist';
-  return null;
-}
-function drawHands(hands){
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = '#25e98a';
-  ctx.fillStyle = '#ff4b65';
-  for(const lm of hands){
-    for(const [a,b] of connections){
-      const p = point(lm,a);
-      const q = point(lm,b);
-      ctx.beginPath();
-      ctx.moveTo(p[0],p[1]);
-      ctx.lineTo(q[0],q[1]);
-      ctx.stroke();
+
+  // ============================================================
+  // HELPER TITIK
+  // ============================================================
+
+  function point(lm, i) {
+    return [
+      lm[i].x * canvas.width,
+      lm[i].y * canvas.height
+    ];
+  }
+
+  function distance(a, b) {
+    return Math.hypot(
+      a[0] - b[0],
+      a[1] - b[1]
+    );
+  }
+
+  function finger(lm, tip, pip) {
+    return distance(
+      point(lm, tip),
+      point(lm, 0)
+    ) > distance(
+      point(lm, pip),
+      point(lm, 0)
+    ) * 1.02;
+  }
+
+  function state(lm) {
+    const p17 = point(lm, 17);
+
+    return {
+      thumb: distance(
+        point(lm, 4),
+        p17
+      ) > distance(
+        point(lm, 3),
+        p17
+      ) * 1.02,
+
+      index: finger(lm, 8, 6),
+      middle: finger(lm, 12, 10),
+      ring: finger(lm, 16, 14),
+      pinky: finger(lm, 20, 18)
+    };
+  }
+
+  function handSize(lm) {
+    return distance(
+      point(lm, 0),
+      point(lm, 9)
+    );
+  }
+
+  // ============================================================
+  // DETEKSI JEMPOL BAWAH - CARA 1
+  // ============================================================
+
+  function thumbsDown(lm) {
+    const s = state(lm);
+
+    const folded = !(
+      s.index ||
+      s.middle ||
+      s.ring ||
+      s.pinky
+    );
+
+    const thumbTip = point(lm, 4);
+    const wristY = point(lm, 0)[1];
+
+    const knuckleY = Math.max(
+      point(lm, 5)[1],
+      point(lm, 9)[1],
+      point(lm, 13)[1],
+      point(lm, 17)[1]
+    );
+
+    const thumbBelow =
+      thumbTip[1] > knuckleY - handSize(lm) * 0.15 &&
+      thumbTip[1] > wristY - handSize(lm) * 0.2;
+
+    const thumbOut =
+      Math.abs(
+        thumbTip[0] - point(lm, 0)[0]
+      ) < handSize(lm) * 1.1;
+
+    return (
+      s.thumb &&
+      folded &&
+      (thumbBelow || thumbOut) &&
+      thumbTip[1] > point(lm, 9)[1] - handSize(lm) * 0.3
+    );
+  }
+
+  // ============================================================
+  // DETEKSI JEMPOL BAWAH - CARA 2 CADANGAN
+  // ============================================================
+
+  function thumbsDownAlt(lm) {
+    const s = state(lm);
+
+    if (
+      s.index ||
+      s.middle ||
+      s.ring ||
+      s.pinky
+    ) {
+      return false;
     }
-    for(let i=0;i<lm.length;i++){
-      const p = point(lm,i);
-      ctx.beginPath();
-      ctx.arc(p[0],p[1],4,0,Math.PI*2);
-      ctx.fill();
+
+    const tip = point(lm, 4);
+    const mcp = point(lm, 2);
+
+    return tip[1] > mcp[1] + handSize(lm) * 0.12;
+  }
+
+  // ============================================================
+  // DETEKSI ROCK
+  // ============================================================
+
+  function rock(lm) {
+    const s = state(lm);
+
+    return (
+      s.index &&
+      s.pinky &&
+      !s.middle &&
+      !s.ring
+    );
+  }
+
+  // ============================================================
+  // DETEKSI FINGER HEART
+  // ============================================================
+
+  function fingerHeart(lm) {
+    const s = state(lm);
+
+    const dist = distance(
+      point(lm, 4),
+      point(lm, 8)
+    );
+
+    return (
+      dist < handSize(lm) * 0.48 &&
+      !(s.middle || s.ring || s.pinky) &&
+      (s.index || dist < handSize(lm) * 0.48)
+    );
+  }
+
+  // ============================================================
+  // DETEKSI DUA TANGAN HATI
+  // ============================================================
+
+  function twoHeart(h) {
+    if (h.length < 2) {
+      return false;
+    }
+
+    const a = h[0];
+    const b = h[1];
+
+    const hs = (handSize(a) + handSize(b)) / 2;
+
+    const thumbClose =
+      distance(
+        point(a, 4),
+        point(b, 4)
+      ) < hs * 1.15;
+
+    const indexClose =
+      distance(
+        point(a, 8),
+        point(b, 8)
+      ) < hs * 1.15;
+
+    const topsUp =
+      point(a, 8)[1] < point(a, 0)[1] + hs * 0.4 &&
+      point(b, 8)[1] < point(b, 0)[1] + hs * 0.4;
+
+    return thumbClose && indexClose && topsUp;
+  }
+
+  // ============================================================
+  // DETEKSI UTAMA
+  // ============================================================
+
+  function detect(h) {
+    if (!h.length) {
+      return null;
+    }
+
+    if (h.some(rock)) {
+      return 'disco';
+    }
+
+    if (h.some(lm => thumbsDown(lm) || thumbsDownAlt(lm))) {
+      return 'rain';
+    }
+
+    if (twoHeart(h) || h.some(fingerHeart)) {
+      return 'love';
+    }
+
+    return null;
+  }
+
+  // ============================================================
+  // GAMBAR KERANGKA TANGAN
+  // ============================================================
+
+  function drawHands(hands) {
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#25e98a';
+    ctx.fillStyle = '#ff4b65';
+
+    for (const lm of hands) {
+
+      for (const [a, b] of connections) {
+        const p = point(lm, a);
+        const q = point(lm, b);
+
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+        ctx.lineTo(q[0], q[1]);
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < lm.length; i++) {
+        const p = point(lm, i);
+
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
     }
   }
-}
-function tint(color,alpha){
-  ctx.fillStyle = color;
-  ctx.globalAlpha = alpha;
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.globalAlpha = 1;
-}
-function heart(x,y,size,color){
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  for(let t=0;t<=Math.PI*2;t+=.08){
-    let px = 16 * Math.sin(t)**3;
-    let py = 13*Math.cos(t) -5*Math.cos(2*t) -2*Math.cos(3*t) -Math.cos(4*t);
-    let xx = x + px * size / 16;
-    let yy = y - py * size / 16;
-    if(t===0) ctx.moveTo(xx,yy);
-    else ctx.lineTo(xx,yy);
+
+  // ============================================================
+  // TINT WARNA
+  // ============================================================
+
+  function tint(color, alpha) {
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalAlpha = 1;
   }
-  ctx.closePath();
-  ctx.fill();
-}
-function effectRain(){
-  tint('#142f5a',.22);
-  for(let i=0;i<12;i++){
-    rain.push({x:Math.random()*canvas.width,y:-Math.random()*canvas.height*.25,s:18+Math.random()*17,len:15+Math.random()*18});
-  }
-  for(const d of rain){
-    d.y += d.s;
-    d.x -= 3;
-    ctx.strokeStyle = 'rgba(160,210,255,.85)';
-    ctx.lineWidth = 2;
+
+  // ============================================================
+  // GAMBAR HATI
+  // ============================================================
+
+  function heart(x, y, size, color) {
+    ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.moveTo(d.x,d.y);
-    ctx.lineTo(d.x+3,d.y+d.len);
-    ctx.stroke();
-  }
-  rain = rain.filter(d=>d.y<canvas.height+40);
-}
-function effectLove(){
-  tint('#ff3c9d',.12);
-  for(let i=0;i<2;i++){
-    hearts.push({x:Math.random()*canvas.width,y:canvas.height+30,size:18+Math.random()*32,s:2.5+Math.random()*3.5,p:Math.random()*6.28,c:['#ff70b8','#ff9ee0','#ff3c8e','#d96bff'][Math.floor(Math.random()*4)]});
-  }
-  for(const h of hearts){
-    h.y -= h.s;
-    heart(h.x + Math.sin(performance.now()/330+h.p)*20,h.y,h.size,h.c);
-  }
-  hearts = hearts.filter(h=>h.y>-60);
-}
-function effectDisco(){
-  const t = performance.now()/1000;
-  const hue = (t*1.5)%1;
-  const color = `hsl(${hue*360},100%,50%)`;
-  tint(color,Math.sin(t*22)>0?.32:.14);
-  ctx.globalAlpha = .32;
-  for(let i=0;i<6;i++){
-    const x0 = canvas.width*(i+.5)/6;
-    const x1 = x0 + Math.sin(t*4+i)*canvas.width*.25;
-    ctx.fillStyle = `hsl(${((hue+i/6)%1)*360},100%,55%)`;
-    ctx.beginPath();
-    ctx.moveTo(x0,0);
-    ctx.lineTo(x1-70,canvas.height);
-    ctx.lineTo(x1+70,canvas.height);
+
+    for (let t = 0; t <= Math.PI * 2; t += 0.08) {
+      let px = 16 * Math.sin(t) ** 3;
+
+      let py =
+        13 * Math.cos(t)
+                - 5 * Math.cos(2 * t)
+                - 2 * Math.cos(3 * t)
+                - Math.cos(4 * t);
+
+      let xx = x + px * size / 16;
+      let yy = y - py * size / 16;
+
+      if (t === 0) {
+        ctx.moveTo(xx, yy);
+      } else {
+        ctx.lineTo(xx, yy);
+      }
+    }
+
     ctx.closePath();
     ctx.fill();
   }
-  ctx.globalAlpha = 1;
-  for(let i=0;i<20;i++){
+
+  // ============================================================
+  // EFEK HUJAN
+  // ============================================================
+
+  function effectRain() {
+    tint('#142f5a', 0.22);
+
+    for (let i = 0; i < 12; i++) {
+      rain.push({
+        x: Math.random() * canvas.width,
+        y: -Math.random() * canvas.height * 0.25,
+        s: 18 + Math.random() * 17,
+        len: 15 + Math.random() * 18
+      });
+    }
+
+    for (const d of rain) {
+      d.y += d.s;
+      d.x -= 3;
+
+      ctx.strokeStyle = 'rgba(160,210,255,.85)';
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x + 3, d.y + d.len);
+      ctx.stroke();
+    }
+
+    rain = rain.filter(d => d.y < canvas.height + 40);
+  }
+
+  // ============================================================
+  // EFEK LOVE
+  // ============================================================
+
+  function effectLove() {
+    tint('#ff3c9d', 0.12);
+
+    for (let i = 0; i < 2; i++) {
+      hearts.push({
+        x: Math.random() * canvas.width,
+        y: canvas.height + 30,
+        size: 18 + Math.random() * 32,
+        s: 2.5 + Math.random() * 3.5,
+        p: Math.random() * 6.28,
+        c: [
+          '#ff70b8',
+          '#ff9ee0',
+          '#ff3c8e',
+          '#d96bff'
+        ][Math.floor(Math.random() * 4)]
+      });
+    }
+
+    for (const h of hearts) {
+      h.y -= h.s;
+
+      heart(
+        h.x + Math.sin(performance.now() / 330 + h.p) * 20,
+        h.y,
+        h.size,
+        h.c
+      );
+    }
+
+    hearts = hearts.filter(h => h.y > -60);
+  }
+
+  // ============================================================
+  // EFEK DISKO
+  // ============================================================
+
+  function effectDisco() {
+    const t = performance.now() / 1000;
+    const hue = (t * 1.5) % 1;
+    const color = `hsl(${hue * 360},100%,50%)`;
+
+    tint(
+      color,
+      Math.sin(t * 22) > 0 ? 0.32 : 0.14
+    );
+
+    ctx.globalAlpha = 0.32;
+
+    for (let i = 0; i < 6; i++) {
+      const x0 = canvas.width * (i + 0.5) / 6;
+      const x1 = x0 + Math.sin(t * 4 + i) * canvas.width * 0.25;
+
+      ctx.fillStyle = `hsl(${((hue + i / 6) % 1) * 360},100%,55%)`;
+
+      ctx.beginPath();
+      ctx.moveTo(x0, 0);
+      ctx.lineTo(x1 - 70, canvas.height);
+      ctx.lineTo(x1 + 70, canvas.height);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+
+    for (let i = 0; i < 20; i++) {
+      ctx.fillStyle = '#fff';
+
+      ctx.beginPath();
+      ctx.arc(
+        Math.random() * canvas.width,
+        Math.random() * canvas.height,
+        2 + Math.random() * 4,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#ddd';
+
+    ctx.beginPath();
+    ctx.arc(
+      canvas.width / 2,
+      40,
+      28,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+
+    for (let i = 0; i < 8; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.random() * 24;
+
+      ctx.fillStyle = `hsl(${Math.random() * 360},100%,60%)`;
+
+      ctx.beginPath();
+      ctx.arc(
+        canvas.width / 2 + Math.cos(a) * r,
+        40 + Math.sin(a) * r,
+        3,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
+  }
+
+  // ============================================================
+  // UPDATE UI GESTUR
+  // ============================================================
+
+  function updateGestureUI() {
+    document
+      .getElementById('g-rain')
+      .classList
+      .toggle('active', stable === 'rain');
+
+    document
+      .getElementById('g-disco')
+      .classList
+      .toggle('active', stable === 'disco');
+
+    const loveOn = stable === 'love';
+
+    document
+      .getElementById('g-love')
+      .classList
+      .toggle('active', loveOn);
+
+    document
+      .getElementById('g-love2')
+      .classList
+      .toggle('active', loveOn);
+
+    if (stable && labels[stable]) {
+      effectLabel.textContent = labels[stable];
+      effectLabel.classList.add('active');
+    } else {
+      effectLabel.textContent = '';
+      effectLabel.classList.remove('active');
+    }
+  }
+
+  // ============================================================
+  // RENDER LOOP
+  // ============================================================
+
+  function render() {
+    if (!running) {
+      return;
+    }
+
+    raf = requestAnimationFrame(render);
+
+    if (
+      video.readyState < 2 ||
+      video.currentTime === lastTime
+    ) {
+      return;
+    }
+
+    lastTime = video.currentTime;
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.save();
+    ctx.translate(w, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(video, 0, 0, w, h);
+
+    let hands = [];
+
+    try {
+      const result = landmarker.detectForVideo(
+        video,
+        performance.now()
+      );
+
+      hands = result.landmarks || [];
+    } catch (e) {
+      // diamkan, lanjut frame berikutnya
+    }
+
+    history.push(detect(hands));
+
+    if (history.length > 5) {
+      history.shift();
+    }
+
+    const counts = {};
+
+    for (const v of history) {
+      counts[v] = (counts[v] || 0) + 1;
+    }
+
+    const common = Object
+      .entries(counts)
+      .sort((a, b) => b[1] - a[1])[0];
+
+    stable = common && common[1] >= 3
+      ? common[0]
+      : null;
+
+    if (stable === 'rain') {
+      effectRain();
+    } else if (stable === 'love') {
+      effectLove();
+    } else if (stable === 'disco') {
+      effectDisco();
+    } else {
+      rain = [];
+      hearts = [];
+    }
+
+    drawHands(hands);
+    ctx.restore();
+
+    ctx.font = 'bold 16px system-ui';
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = 'rgba(0,0,0,.8)';
     ctx.fillStyle = '#fff';
+
+    const label =
+      labels[stable] ||
+      'Tunjukkan gestur: 👇 jempol bawah / 🫰 love / 🤘 rock';
+
+    const tw = ctx.measureText(label).width;
+    const bx = 14;
+    const by = h - 48;
+
+    ctx.fillStyle = 'rgba(0,0,0,.55)';
+
     ctx.beginPath();
-    ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height,2+Math.random()*4,0,Math.PI*2);
+    ctx.roundRect(
+      bx,
+      by,
+      Math.min(tw + 24, w - 28),
+      30,
+      15
+    );
     ctx.fill();
-  }
-  ctx.fillStyle = '#ddd';
-  ctx.beginPath();
-  ctx.arc(canvas.width/2,40,28,0,Math.PI*2);
-  ctx.fill();
-  for(let i=0;i<8;i++){
-    const a = Math.random()*Math.PI*2;
-    const r = Math.random()*24;
-    ctx.fillStyle = `hsl(${Math.random()*360},100%,60%)`;
-    ctx.beginPath();
-    ctx.arc(canvas.width/2+Math.cos(a)*r,40+Math.sin(a)*r,3,0,Math.PI*2);
-    ctx.fill();
-  }
-}
-function getFilterString(){
-  const v = parseInt(document.getElementById('smoothRange').value);
-  const blur = v/28;
-  if(currentFilter==='cerah') return `blur(${blur}px) brightness(1.18) contrast(1.02) saturate(1.08)`;
-  if(currentFilter==='hangat') return `blur(${blur}px) brightness(1.08) sepia(0.22) saturate(1.15)`;
-  if(currentFilter==='dingin') return `blur(${blur}px) brightness(1.05) hue-rotate(185deg) saturate(1.1)`;
-  if(currentFilter==='bw') return `blur(${blur}px) grayscale(1) contrast(1.05)`;
-  return `blur(${blur}px) brightness(1.08) contrast(0.96) saturate(1.05)`;
-}
-function render(){
-  if(!running) return;
-  raf = requestAnimationFrame(render);
-  if(video.readyState<2 || video.currentTime===lastTime) return;
-  lastTime = video.currentTime;
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.save();
-  ctx.translate(w,0);
-  ctx.scale(-1,1);
-  ctx.filter = getFilterString();
-  ctx.drawImage(video,0,0,w,h);
-  ctx.filter = 'none';
-  let hands = [];
-  try{
-    const result = landmarker.detectForVideo(video,performance.now());
-    hands = result.landmarks || [];
-  }catch(e){}
-  history.push(detect(hands));
-  if(history.length>6) history.shift();
-  const counts = {};
-  for(const v of history){ counts[v] = (counts[v]||0)+1; }
-  const common = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
-  const newStable = common && common[1]>=4 ? common[0] : null;
-  if(newStable!==stable){ stable = newStable; stableCount = 0; } else if(stable){ stableCount++; }
-  if(stable==='rain') effectRain();
-  else if(stable==='love') effectLove();
-  else if(stable==='disco') effectDisco();
-  else { rain=[]; hearts=[]; }
-  if(stable==='palm'){
-    if(Date.now()-lastPhotoGestureTime>photoCooldown && stableCount>25){
-      lastPhotoGestureTime = Date.now();
-      takePhoto(true);
+
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label, bx + 12, by + 20);
+
+    updateGestureUI();
+
+    const now = performance.now();
+
+    if (now - lastDebugUpdate > 500) {
+      lastDebugUpdate = now;
+
+      debugEl.textContent =
+        `Debug: tangan=${hands.length} | stabil=${stable || '-'} | history=[${history.join(',')}]`;
     }
   }
-  if(stable==='peace'){
-    if(Date.now()-lastRecordGestureTime>photoCooldown && stableCount>25){
-      lastRecordGestureTime = Date.now();
-      toggleRecord();
+
+  // ============================================================
+  // START KAMERA
+  // ============================================================
+
+  async function start() {
+    startBtn.disabled = true;
+    statusEl.textContent = 'Menyiapkan AI...';
+    debugEl.textContent = 'Debug: minta izin kamera...';
+
+    try {
+      if (
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+      ) {
+        throw new Error(
+          'Browser tidak mendukung akses kamera. Gunakan HTTPS.'
+        );
+      }
+
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: 'user',
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
+        audio: false
+      });
+
+      video.srcObject = stream;
+      await video.play();
+
+      if (!landmarker) {
+        statusEl.textContent = 'Memuat model tangan...';
+        debugEl.textContent = 'Debug: download model tangan... butuh internet';
+
+        const vision = await FilesetResolver.forVisionTasks(
+          'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+        );
+
+        try {
+          landmarker = await HandLandmarker.createFromOptions(
+            vision,
+            {
+              baseOptions: {
+                modelAssetPath:
+                  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+                delegate: 'GPU'
+              },
+              runningMode: 'VIDEO',
+              numHands: 2,
+              minHandDetectionConfidence: 0.5,
+              minTrackingConfidence: 0.5
+            }
+          );
+        } catch (eGPU) {
+          console.warn(
+            'GPU gagal, fallback CPU',
+            eGPU
+          );
+
+          landmarker = await HandLandmarker.createFromOptions(
+            vision,
+            {
+              baseOptions: {
+                modelAssetPath:
+                  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+                delegate: 'CPU'
+              },
+              runningMode: 'VIDEO',
+              numHands: 2,
+              minHandDetectionConfidence: 0.5,
+              minTrackingConfidence: 0.5
+            }
+          );
+        }
+      }
+
+      canvas.width = video.videoWidth || 960;
+      canvas.height = video.videoHeight || 720;
+
+      running = true;
+
+      screen.classList.add('running');
+      dot.classList.add('live');
+
+      statusEl.textContent = 'Kamera aktif';
+      stopBtn.disabled = false;
+      startBtn.textContent = 'Kamera Aktif';
+      debugEl.textContent = 'Debug: model OK, arahkan tangan ke kamera';
+
+      render();
+
+    } catch (e) {
+      console.error(e);
+
+      statusEl.textContent = 'Gagal membuka kamera';
+      debugEl.textContent = 'Debug error: ' + e.message;
+
+      alert(
+        'Kamera tidak dapat dimulai. Pastikan situs menggunakan HTTPS/localhost, izin kamera diberikan, dan koneksi internet aktif untuk memuat model AI.\n\nDetail: ' +
+        e.message
+      );
+
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+      }
+
+      stream = null;
+
+      startBtn.disabled = false;
+      startBtn.textContent = 'Coba Lagi';
     }
   }
-  if(stable==='fist'){
-    if(Date.now()-lastSwitchGestureTime>photoCooldown && stableCount>25){
-      lastSwitchGestureTime = Date.now();
-      switchCam();
+
+  // ============================================================
+  // STOP KAMERA
+  // ============================================================
+
+  function stop() {
+    running = false;
+
+    cancelAnimationFrame(raf);
+
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
     }
+
+    stream = null;
+    video.srcObject = null;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    screen.classList.remove('running');
+    dot.classList.remove('live');
+
+    statusEl.textContent = 'Kamera dimatikan';
+
+    stopBtn.disabled = true;
+    startBtn.disabled = false;
+    startBtn.textContent = 'Aktifkan Kamera';
+
+    effectLabel.textContent = '';
+
+    reset();
   }
-  drawHands(hands);
-  ctx.restore();
-  ctx.font = 'bold 15px system-ui';
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = '#000';
-  ctx.fillStyle = '#fff';
-  const label = labels[stable] || 'Tunjukkan gestur: 👇 hujan / 🫰 love / 🤘 disco / ✋ foto / ✌️ rekam';
-  ctx.strokeText(label,16,h-22);
-  ctx.fillText(label,16,h-22);
-  if(stable && labels[stable]){
-    gestureLabel.textContent = labels[stable];
-    if(stable==='palm') gestureSub.textContent = 'Tahan terus... foto otomatis!';
-    else if(stable==='peace') gestureSub.textContent = 'Tahan terus... rekam mulai / berhenti!';
-    else if(stable==='fist') gestureSub.textContent = 'Tahan terus... ganti kamera!';
-    else gestureSub.textContent = 'Efek aktif! Tahan gestur biar terus jalan';
-  } else {
-    gestureLabel.textContent = '✋ Tunjukkan gestur tangan';
-    gestureSub.textContent = '👇 Hujan   🫰🫶 Love   🤘 Disco   ✋ Foto   ✌️ Rekam';
+
+  // ============================================================
+  // RESET EFEK
+  // ============================================================
+
+  function reset() {
+    history = [];
+    stable = null;
+    rain = [];
+    hearts = [];
+
+    statusEl.textContent =
+      running ? 'Kamera aktif' : 'Kamera belum aktif';
+
+    updateGestureUI();
   }
-}
-window.startCam = async function(){
-  document.getElementById('startScreen').style.display='none';
-  loading.style.display='flex';
-  loadingText.textContent='Menyiapkan Kamera...';
-  loadingSub.textContent='Izinkan kamera di Safari ya bung';
-  try{
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      throw new Error('Browser tidak mendukung kamera. Gunakan HTTPS.');
-    }
-    if(stream) stream.getTracks().forEach(t=>t.stop());
-    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:1920}},audio:true});
-    video.srcObject = stream;
-    await video.play();
-    if(!landmarker){
-      loadingText.textContent='Memuat Model Tangan AI...';
-      loadingSub.textContent='Sekali doang, tunggu 5-10 detik, butuh internet';
-      const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-      landmarker = await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.6,minTrackingConfidence:.6});
-    }
-    canvas.width = video.videoWidth || 960;
-    canvas.height = video.videoHeight || 1280;
-    running = true;
-    loading.style.display='none';
-    document.getElementById('controls').style.display='block';
-    document.getElementById('gestureBox').style.display='block';
-    document.getElementById('gestureList').style.display='flex';
-    statusEl.textContent='● LIVE';
-    logEl.textContent='Kamera aktif - Gestur ON';
-    render();
-  }catch(e){
-    console.error(e);
-    loading.style.display='none';
-    document.getElementById('startScreen').style.display='block';
-    alert('Kamera tidak dapat dimulai. Pastikan pakai HTTPS (GitHub Pages), izin kamera diberikan, dan internet aktif untuk load model AI.\n\nDetail: '+e.message);
-  }
-};
-window.setFilter = function(name,btn){
-  currentFilter = name;
-  document.querySelectorAll('#filterRow button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  logEl.textContent='Filter: '+name;
-};
-window.takePhoto = function(fromGesture){
-  if(!stream) return;
-  const off = document.createElement('canvas');
-  off.width = video.videoWidth;
-  off.height = video.videoHeight;
-  const octx = off.getContext('2d');
-  octx.save();
-  octx.translate(off.width,0);
-  octx.scale(-1,1);
-  octx.filter = getFilterString();
-  octx.drawImage(video,0,0,off.width,off.height);
-  octx.restore();
-  const url = off.toDataURL('image/jpeg',0.92);
-  const img = document.createElement('img');
-  img.src = url;
-  document.getElementById('gallery').prepend(img);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'smoothcam-'+Date.now()+'.jpg';
-  a.click();
-  logEl.textContent = fromGesture ? '📸 Foto dari gestur ✋!' : '📸 Foto disimpan!';
-  if(navigator.vibrate) navigator.vibrate(100);
-};
-window.switchCam = function(){
-  facing = (facing==="environment")?"user":"environment";
-  logEl.textContent='Ganti kamera...';
-  if(running){ running=false; cancelAnimationFrame(raf); }
-  if(stream) stream.getTracks().forEach(t=>t.stop());
-  setTimeout(()=>{ startCam(); },300);
-};
-window.toggleRecord = function(){
-  if(!isRecording){
-    chunks=[];
-    try{ recorder = new MediaRecorder(stream,{mimeType:'video/mp4'}); }
-    catch(e){ recorder = new MediaRecorder(stream); }
-    recorder.ondataavailable = e=>{ if(e.data.size>0) chunks.push(e.data); };
-    recorder.onstop = ()=>{
-      const blob = new Blob(chunks,{type:'video/mp4'});
-      const url = URL.createObjectURL(blob);
-      const v = document.createElement('video');
-      v.src = url; v.controls = true;
-      document.getElementById('gallery').prepend(v);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'smoothcam-'+Date.now()+'.mp4'; a.click();
-      logEl.textContent='Video disimpan!';
-    };
-    recorder.start();
-    isRecording = true;
-    document.getElementById('recBtn').style.background='#ff3b30';
-    statusEl.textContent='● REC';
-    logEl.textContent='● Merekam... ✌️ lagi untuk stop';
-  } else {
-    try{ recorder.stop(); }catch(e){}
-    isRecording = false;
-    document.getElementById('recBtn').style.background='rgba(255,255,255,.15)';
-    statusEl.textContent='● LIVE';
-  }
-};
-document.getElementById('smoothRange').addEventListener('input',function(){
-  document.getElementById('smoothVal').innerText = this.value+'%';
-});
-window.addEventListener('beforeunload',()=>{
-  if(stream) stream.getTracks().forEach(t=>t.stop());
-});
+
+  // ============================================================
+  // EVENT LISTENER
+  // ============================================================
+
+  startBtn.addEventListener('click', start);
+  stopBtn.addEventListener('click', stop);
+  resetBtn.addEventListener('click', reset);
+
+  document
+    .getElementById('g-rain')
+    .addEventListener('click', () => {
+      stable = 'rain';
+
+      setTimeout(() => {
+        if (running) {
+          stable = null;
+        }
+      }, 2500);
+    });
+
+  document
+    .getElementById('g-love')
+    .addEventListener('click', () => {
+      stable = 'love';
+
+      setTimeout(() => {
+        if (running) {
+          stable = null;
+        }
+      }, 2500);
+    });
+
+  document
+    .getElementById('g-love2')
+    .addEventListener('click', () => {
+      stable = 'love';
+
+      setTimeout(() => {
+        if (running) {
+          stable = null;
+        }
+      }, 2500);
+    });
+
+  document
+    .getElementById('g-disco')
+    .addEventListener('click', () => {
+      stable = 'disco';
+
+      setTimeout(() => {
+        if (running) {
+          stable = null;
+        }
+      }, 2500);
+    });
+
+  window.addEventListener('beforeunload', stop);
+
 </script>
 </body>
 </html>
